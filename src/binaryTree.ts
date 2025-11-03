@@ -32,14 +32,17 @@ export class BinaryTree<T> {
   }
 
   inOrderTraversal(): T[] {
+    //결과 값
     const result: T[] = [];
+
+    //재귀함수 시작 
     const traverse = (i: number) => {
       if (this.binaryTree[i] === undefined) return;
-      traverse(2 * i + 1);
-      result.push(this.binaryTree[i]!);
-      traverse(2 * i + 2);
+      traverse(2 * i + 1); //왼쪽
+      result.push(this.binaryTree[i]!); // 중앙
+      traverse(2 * i + 2); // 오른쪽 
     };
-    if (this.binaryTree[0] !== undefined) traverse(0);
+    if (this.binaryTree[0] !== undefined) traverse(0); //종료조건
     return result;
   }
 
@@ -70,7 +73,11 @@ export class BinaryTree<T> {
   levelOrderTraversal(): T[] {
     const result: T[] = [];
     const queue: number[] = [];
+    //1.배열이 비었을때
     if (this.binaryTree[0] === undefined) return result;
+
+
+    //2.배열에 값이 있을때
     queue.push(0);
     while (queue.length > 0) {
       const i = queue.shift()!;
@@ -128,6 +135,7 @@ export class BinaryTree<T> {
         this.binaryTree[right] = undefined;
         return;
       }
+      //??
       if (rightNode === undefined) {
         this.binaryTree[i] = leftNode;
         this.binaryTree[left] = undefined;
